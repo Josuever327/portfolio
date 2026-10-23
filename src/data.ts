@@ -72,22 +72,24 @@ const certLinks = {
 export const content: Record<Lang, Content> = {
   // ======================= ESPAÑOL =======================
   es: {
-    rol: 'Desarrollador Backend .NET | Analista de Sistemas',
+    rol: 'Software Engineer · Integraciones | Desarrollador Backend .NET',
     ubicacion: 'Asunción, Paraguay',
     disponibilidad: 'Funcionario privado · Abierto a freelance',
     cvUrl: 'CV_Josue_Vera.pdf',
     resumen:
-      'Desarrollador Backend especializado en .NET, con más de 3 años construyendo APIs y ' +
-      'sistemas escalables de punta a punta. Hoy coordino tareas técnicas y crezco hacia un rol ' +
-      'de mayor liderazgo técnico, sin dejar de programar todos los días.',
+      'Software Engineer enfocado en integraciones y desarrollador backend .NET, con más de 3 ' +
+      'años construyendo APIs y sistemas escalables de punta a punta. Hoy integro los sistemas ' +
+      'del Grupo Vierci con MuleSoft y sigo creciendo hacia un rol de mayor liderazgo técnico.',
     sobreMi: [
       'Soy Analista de Sistemas y desarrollador especializado en .NET, con más de 3 años de ' +
         'experiencia profesional en el diseño, implementación y evolución de APIs REST. ' +
-        'Actualmente me desempeño como Sublíder de Proyecto en el sector bancario, donde además ' +
-        'de desarrollar coordino tareas técnicas, lidero revisiones de código, participo en ' +
-        'decisiones de arquitectura y acompaño a otros desarrolladores del equipo.',
-      'Mi especialidad es el desarrollo de sistemas escalables y soluciones distribuidas sobre ' +
-        '.NET, pero también trabajo con frontend y mobile (React, React Native, Vue). Llevo ' +
+        'Actualmente me desempeño como Software Engineer en el Grupo Vierci, en el equipo de ' +
+        'integraciones, dentro del proyecto que integra todos los sistemas del grupo con MuleSoft. ' +
+        'Antes fui Sublíder de Proyecto en el sector bancario (Banco Continental), donde además de ' +
+        'desarrollar coordiné tareas técnicas, lideré revisiones de código, participé en decisiones ' +
+        'de arquitectura y acompañé a otros desarrolladores del equipo.',
+      'Mi especialidad es el desarrollo de sistemas escalables, integraciones y soluciones ' +
+        'distribuidas sobre .NET y MuleSoft, pero también trabajo con frontend y mobile (React, React Native, Vue). Llevo ' +
         'adelante proyectos personales de punta a punta para seguir aprendiendo, complementé mi ' +
         'formación con cursos de arquitectura y buenas prácticas, y me estoy consolidando como ' +
         'desarrollador semi-senior con la mira puesta en crecer hacia mayor liderazgo técnico.',
@@ -97,25 +99,36 @@ export const content: Record<Lang, Content> = {
     ],
     skills: [
       { categoria: 'Backend & APIs', items: ['.NET 8 / 9 / 10', '.NET Framework', 'APIs REST', 'Minimal APIs', 'Arquitectura Limpia', 'DDD', 'EF Core', 'FluentValidation', 'Serilog', 'Migraciones .NET'] },
+      { categoria: 'Integración', items: ['MuleSoft', 'Anypoint Platform', 'DataWeave', 'API-led (Experience / Process / System)'] },
       { categoria: 'Frontend & Mobile', items: ['React', 'Vue', 'React Native', 'Expo', 'TypeScript', 'HTML / CSS'] },
       { categoria: 'Cloud & DevOps', items: ['Microsoft Azure', 'Azure DevOps', 'Azure APIM', 'Docker', 'Kubernetes', 'CI/CD'] },
       { categoria: 'Bases de datos', items: ['PostgreSQL', 'MySQL', 'Oracle / PL-SQL', 'SQLite'] },
       { categoria: 'Prácticas', items: ['Code Review', 'Clean Code', 'SOLID', 'Liderazgo técnico'] },
-      { categoria: 'Herramientas', items: ['Git', 'GitHub', 'GitLab', 'Postman', 'Draw.io'] },
+      { categoria: 'Herramientas', items: ['Git', 'GitHub', 'GitLab', 'Bitbucket', 'Jira', 'Atlassian', 'Postman', 'Draw.io'] },
     ],
     experiencia: [
       {
+        puesto: 'Software Engineer · Integraciones',
+        empresa: 'Grupo Vierci',
+        periodo: '09/2026 — Actualidad',
+        detalles: [
+          'Formo parte del proyecto de integración de todos los sistemas del grupo, conectando las plataformas de sus distintas empresas.',
+          'Desarrollo y mantengo APIs e integraciones en MuleSoft (Anypoint Platform) con arquitectura API-led: capas Experience, Process y System.',
+          'Trabajo con repositorios en Bitbucket y gestiono las tareas en Jira, dentro del ecosistema Atlassian y con metodologías ágiles.',
+        ],
+      },
+      {
         puesto: 'Desarrollador Backend · Sublíder de Proyecto',
         empresa: 'Banco Continental SAECA — Centro Logístico de Tecnología S.A. (CLT)',
-        periodo: '03/2025 — Actualidad',
+        periodo: '03/2025 — 09/2026',
         detalles: [
           'Diseñé e implementé APIs REST en .NET para el sistema de tarjetas del Banco Continental, una plataforma crítica del negocio bancario.',
-          'Coordino tareas técnicas y funcionales, lidero revisiones de código y acompaño a otros desarrolladores del equipo.',
-          'Participo en decisiones de arquitectura orientadas a escalabilidad, mantenibilidad y calidad del sistema.',
+          'Coordiné tareas técnicas y funcionales, lideré revisiones de código y acompañé a otros desarrolladores del equipo.',
+          'Participé en decisiones de arquitectura orientadas a escalabilidad, mantenibilidad y calidad del sistema.',
           'Migré servicios a .NET 9 y .NET 10, mejorando rendimiento y mantenibilidad.',
-          'Mantengo el ciclo de vida de APIs en Azure API Management: publicación, versionado y gobierno.',
+          'Mantuve el ciclo de vida de APIs en Azure API Management: publicación, versionado y gobierno.',
           'Optimicé consultas SQL y definí validaciones técnicas previas a cada despliegue.',
-          'Colaboro en la planificación técnica y el análisis de requerimientos, gestionando repositorios, ramas y el ciclo de integración en Azure DevOps.',
+          'Colaboré en la planificación técnica y el análisis de requerimientos, gestionando repositorios, ramas y el ciclo de integración en Azure DevOps.',
         ],
       },
       {
@@ -215,20 +228,23 @@ export const content: Record<Lang, Content> = {
 
   // ======================= ENGLISH =======================
   en: {
-    rol: 'Backend .NET Developer | Systems Analyst',
+    rol: 'Software Engineer · Integrations | Backend .NET Developer',
     ubicacion: 'Asunción, Paraguay',
     disponibilidad: 'Full-time employed · Open to freelance',
     cvUrl: 'CV_Josue_Vera_EN.pdf',
     resumen:
-      'Backend Developer specialized in .NET, with 3+ years building APIs and scalable end-to-end ' +
-      'systems. Today I coordinate technical tasks and I’m growing toward greater technical ' +
-      'leadership — without stepping away from hands-on development.',
+      'Software Engineer focused on integrations and .NET backend developer, with 3+ years ' +
+      'building APIs and scalable end-to-end systems. Today I integrate Grupo Vierci’s systems ' +
+      'with MuleSoft while growing toward greater technical leadership.',
     sobreMi: [
       'I’m a Systems Analyst and .NET developer with over 3 years of professional experience in ' +
-        'the design, implementation, and evolution of REST APIs. I currently work as a Project ' +
-        'Co-Lead in the banking sector, where — besides developing — I coordinate technical tasks, ' +
-        'lead code reviews, participate in architecture decisions, and mentor developers on the team.',
-      'My specialty is the development of scalable systems and distributed solutions on .NET, ' +
+        'the design, implementation, and evolution of REST APIs. I currently work as a Software ' +
+        'Engineer at Grupo Vierci on the integrations team, in the project that integrates all of ' +
+        'the group’s systems with MuleSoft. Previously I was a Project Co-Lead in the banking sector ' +
+        '(Banco Continental), where — besides developing — I coordinated technical tasks, led code ' +
+        'reviews, took part in architecture decisions, and mentored developers on the team.',
+      'My specialty is the development of scalable systems, integrations, and distributed ' +
+        'solutions on .NET and MuleSoft, ' +
         'but I also work with frontend and mobile (React, React Native, Vue). I build personal ' +
         'projects end-to-end to keep learning, complemented my training with courses on ' +
         'architecture and best practices, and I’m consolidating as a semi-senior developer with ' +
@@ -238,25 +254,36 @@ export const content: Record<Lang, Content> = {
     ],
     skills: [
       { categoria: 'Backend & APIs', items: ['.NET 8 / 9 / 10', '.NET Framework', 'REST APIs', 'Minimal APIs', 'Clean Architecture', 'DDD', 'EF Core', 'FluentValidation', 'Serilog', '.NET Migrations'] },
+      { categoria: 'Integration', items: ['MuleSoft', 'Anypoint Platform', 'DataWeave', 'API-led (Experience / Process / System)'] },
       { categoria: 'Frontend & Mobile', items: ['React', 'Vue', 'React Native', 'Expo', 'TypeScript', 'HTML / CSS'] },
       { categoria: 'Cloud & DevOps', items: ['Microsoft Azure', 'Azure DevOps', 'Azure APIM', 'Docker', 'Kubernetes', 'CI/CD'] },
       { categoria: 'Databases', items: ['PostgreSQL', 'MySQL', 'Oracle / PL-SQL', 'SQLite'] },
       { categoria: 'Practices', items: ['Code Review', 'Clean Code', 'SOLID', 'Technical Leadership'] },
-      { categoria: 'Tools', items: ['Git', 'GitHub', 'GitLab', 'Postman', 'Draw.io'] },
+      { categoria: 'Tools', items: ['Git', 'GitHub', 'GitLab', 'Bitbucket', 'Jira', 'Atlassian', 'Postman', 'Draw.io'] },
     ],
     experiencia: [
       {
+        puesto: 'Software Engineer · Integrations',
+        empresa: 'Grupo Vierci',
+        periodo: 'Sep 2026 — Present',
+        detalles: [
+          'Part of the project to integrate all of the group’s systems, connecting the platforms of its different companies.',
+          'Develop and maintain APIs and integrations in MuleSoft (Anypoint Platform) following API-led architecture: Experience, Process and System layers.',
+          'Work with Bitbucket repositories and manage tasks in Jira, within the Atlassian ecosystem and agile methodologies.',
+        ],
+      },
+      {
         puesto: 'Backend Developer · Project Co-Lead',
         empresa: 'Banco Continental SAECA — Centro Logístico de Tecnología S.A. (CLT)',
-        periodo: 'Mar 2025 — Present',
+        periodo: 'Mar 2025 — Sep 2026',
         detalles: [
           'Designed and implemented REST APIs in .NET for Banco Continental’s cards system, a critical platform for the bank’s core business.',
-          'Coordinate technical and functional tasks, lead code reviews, and mentor developers on the team.',
-          'Participate in architecture decisions focused on scalability, maintainability, and system quality.',
+          'Coordinated technical and functional tasks, led code reviews, and mentored developers on the team.',
+          'Took part in architecture decisions focused on scalability, maintainability, and system quality.',
           'Migrated services to .NET 9 and .NET 10, improving performance and maintainability.',
-          'Maintain the API lifecycle in Azure API Management: publishing, versioning, and governance.',
+          'Maintained the API lifecycle in Azure API Management: publishing, versioning, and governance.',
           'Optimized SQL queries and defined technical validations prior to each deployment.',
-          'Collaborate on technical planning and requirements analysis, managing repositories, branching, and the integration workflow in Azure DevOps.',
+          'Collaborated on technical planning and requirements analysis, managing repositories, branching, and the integration workflow in Azure DevOps.',
         ],
       },
       {
