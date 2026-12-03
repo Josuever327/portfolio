@@ -1,0 +1,23 @@
+@page { size: A4; margin: 12mm 15mm; }
+* { box-sizing: border-box; }
+body { font-family: Calibri, 'Segoe UI', Arial, sans-serif; font-size: 10.3pt; line-height: 1.28; color: #1f2933; margin: 0; }
+h1 { font-size: 21pt; margin: 0; color: #12355b; letter-spacing: .3px; }
+.rol { font-size: 11.5pt; font-weight: bold; color: #2b5d8a; margin: 2px 0 4px; }
+.contacto { font-size: 9.5pt; color: #4a5560; }
+h2 { font-size: 11pt; text-transform: uppercase; letter-spacing: 1px; color: #12355b; border-bottom: 1.5px solid #12355b; padding-bottom: 2px; margin: 12px 0 6px; }
+p { margin: 0 0 4px; text-align: justify; }
+.skills div { margin-bottom: 2px; }
+.skills b { color: #12355b; }
+.exp { margin-bottom: 8px; break-inside: avoid-page; }
+.exp-head { display: flex; justify-content: space-between; font-weight: bold; }
+.exp-head span:last-child { font-weight: normal; color: #4a5560; white-space: nowrap; }
+.empresa { font-style: italic; color: #2b5d8a; margin-bottom: 2px; }
+ul { margin: 2px 0 0 0; padding-left: 16px; }
+li { margin-bottom: 1.5px; }
+.proj { margin-bottom: 6px; break-inside: avoid; }
+.proj-t { font-weight: bold; }
+.row { display: flex; justify-content: space-between; }
+.row span:last-child { color: #4a5560; white-space: nowrap; padding-left: 10px; }
+.cols { display: flex; gap: 24px; }
+.cols > div { flex: 1; }
+.label { font-weight: bold; color: #12355b; }

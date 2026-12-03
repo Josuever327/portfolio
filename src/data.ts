@@ -79,12 +79,13 @@ export const content: Record<Lang, Content> = {
     resumen:
       'Software Engineer enfocado en integraciones y desarrollador backend .NET, con más de 3 ' +
       'años construyendo APIs y sistemas escalables de punta a punta. Hoy integro los sistemas ' +
-      'del Grupo Vierci con MuleSoft y sigo creciendo hacia un rol de mayor liderazgo técnico.',
+      'del Grupo Vierci con MuleSoft y AWS y sigo creciendo hacia un rol de mayor liderazgo técnico.',
     sobreMi: [
       'Soy Analista de Sistemas y desarrollador especializado en .NET, con más de 3 años de ' +
         'experiencia profesional en el diseño, implementación y evolución de APIs REST. ' +
         'Actualmente me desempeño como Software Engineer en el Grupo Vierci, en el equipo de ' +
-        'integraciones, dentro del proyecto que integra todos los sistemas del grupo con MuleSoft. ' +
+        'integraciones, dentro del proyecto que integra todos los sistemas del grupo con MuleSoft ' +
+        '(ventas, facturación electrónica, logística, depósitos, devoluciones y maestros de artículos). ' +
         'Antes fui Sublíder de Proyecto en el sector bancario (Banco Continental), donde además de ' +
         'desarrollar coordiné tareas técnicas, lideré revisiones de código, participé en decisiones ' +
         'de arquitectura y acompañé a otros desarrolladores del equipo.',
@@ -99,12 +100,12 @@ export const content: Record<Lang, Content> = {
     ],
     skills: [
       { categoria: 'Backend & APIs', items: ['.NET 8 / 9 / 10', '.NET Framework', 'APIs REST', 'Minimal APIs', 'Arquitectura Limpia', 'DDD', 'EF Core', 'FluentValidation', 'Serilog', 'Migraciones .NET'] },
-      { categoria: 'Integración', items: ['MuleSoft', 'Anypoint Platform', 'DataWeave', 'API-led (Experience / Process / System)'] },
+      { categoria: 'Integración', items: ['MuleSoft (Mule 4)', 'Anypoint Platform', 'CloudHub 2.0', 'API Manager', 'Runtime Manager', 'Exchange', 'Design Center', 'DataWeave', 'APIkit', 'RAML', 'OpenAPI', 'MUnit', 'API-led (Experience / Process / System)', 'OAuth 2.0 / API Keys', 'Amazon SQS'] },
       { categoria: 'Frontend & Mobile', items: ['React', 'Vue', 'React Native', 'Expo', 'TypeScript', 'HTML / CSS'] },
-      { categoria: 'Cloud & DevOps', items: ['Microsoft Azure', 'Azure DevOps', 'Azure APIM', 'Docker', 'Kubernetes', 'CI/CD'] },
-      { categoria: 'Bases de datos', items: ['PostgreSQL', 'MySQL', 'Oracle / PL-SQL', 'SQLite'] },
-      { categoria: 'Prácticas', items: ['Code Review', 'Clean Code', 'SOLID', 'Liderazgo técnico'] },
-      { categoria: 'Herramientas', items: ['Git', 'GitHub', 'GitLab', 'Bitbucket', 'Jira', 'Atlassian', 'Postman', 'Draw.io'] },
+      { categoria: 'Cloud & DevOps', items: ['AWS', 'Amazon SQS', 'Microsoft Azure', 'Azure DevOps', 'Azure APIM', 'Bitbucket Pipelines', 'Maven', 'Docker', 'Kubernetes', 'CI/CD'] },
+      { categoria: 'Bases de datos', items: ['PostgreSQL', 'MySQL', 'Oracle / PL-SQL', 'SQL Server', 'SQLite'] },
+      { categoria: 'Prácticas', items: ['Code Review', 'Clean Code', 'SOLID', 'Testing automatizado', 'Manejo de errores (RFC 9457)', 'Logs con trazabilidad', 'Liderazgo técnico'] },
+      { categoria: 'Herramientas', items: ['Git', 'GitHub', 'GitLab', 'Bitbucket', 'Jira', 'Confluence', 'Atlassian', 'Anypoint Code Builder', 'VS Code', 'Postman', 'Draw.io'] },
     ],
     experiencia: [
       {
@@ -112,9 +113,13 @@ export const content: Record<Lang, Content> = {
         empresa: 'Grupo Vierci',
         periodo: '09/2026 — Actualidad',
         detalles: [
-          'Formo parte del proyecto de integración de todos los sistemas del grupo, conectando las plataformas de sus distintas empresas.',
-          'Desarrollo y mantengo APIs e integraciones en MuleSoft (Anypoint Platform) con arquitectura API-led: capas Experience, Process y System.',
-          'Trabajo con repositorios en Bitbucket y gestiono las tareas en Jira, dentro del ecosistema Atlassian y con metodologías ágiles.',
+          'Formo parte del proyecto de integración de todos los sistemas del grupo, conectando las plataformas de sus distintas empresas: ventas, facturación electrónica, logística, depósitos, devoluciones y maestros de artículos y precios.',
+          'Diseño, desarrollo y mantengo APIs en MuleSoft (Mule 4, Anypoint Platform) con arquitectura API-led en sus tres capas (Experience, Process y System), con contratos en RAML y OpenAPI, APIkit y transformaciones en DataWeave.',
+          'Conecto sistemas como Microsoft Dynamics 365, JD Edwards (Oracle), POS ECI, facturación electrónica SIFEN, PlanetPress, WMS, TMS y SAP, usando conectores HTTP, Database y SFTP.',
+          'Trabajo con mensajería asíncrona en AWS (Amazon SQS) para sincronizaciones desacopladas entre sistemas.',
+          'Aplico los estándares del equipo: seguridad con OAuth 2.0 y API keys, manejo de errores según RFC 9457, logs estructurados con trazabilidad, idempotencia y reintentos.',
+          'Escribo pruebas automatizadas con MUnit y despliego en CloudHub 2.0 con Maven y Bitbucket Pipelines (CI/CD) en los ambientes de desarrollo, QA y producción.',
+          'Acompaño a QA con colecciones de Postman y diagnóstico de errores entre capas, documento contratos en Confluence y organizo el trabajo en Jira con metodologías ágiles.',
         ],
       },
       {
@@ -235,12 +240,13 @@ export const content: Record<Lang, Content> = {
     resumen:
       'Software Engineer focused on integrations and .NET backend developer, with 3+ years ' +
       'building APIs and scalable end-to-end systems. Today I integrate Grupo Vierci’s systems ' +
-      'with MuleSoft while growing toward greater technical leadership.',
+      'with MuleSoft and AWS while growing toward greater technical leadership.',
     sobreMi: [
       'I’m a Systems Analyst and .NET developer with over 3 years of professional experience in ' +
         'the design, implementation, and evolution of REST APIs. I currently work as a Software ' +
         'Engineer at Grupo Vierci on the integrations team, in the project that integrates all of ' +
-        'the group’s systems with MuleSoft. Previously I was a Project Co-Lead in the banking sector ' +
+        'the group’s systems with MuleSoft (sales, e-invoicing, logistics, warehouses, returns and ' +
+        'product master data). Previously I was a Project Co-Lead in the banking sector ' +
         '(Banco Continental), where — besides developing — I coordinated technical tasks, led code ' +
         'reviews, took part in architecture decisions, and mentored developers on the team.',
       'My specialty is the development of scalable systems, integrations, and distributed ' +
@@ -254,12 +260,12 @@ export const content: Record<Lang, Content> = {
     ],
     skills: [
       { categoria: 'Backend & APIs', items: ['.NET 8 / 9 / 10', '.NET Framework', 'REST APIs', 'Minimal APIs', 'Clean Architecture', 'DDD', 'EF Core', 'FluentValidation', 'Serilog', '.NET Migrations'] },
-      { categoria: 'Integration', items: ['MuleSoft', 'Anypoint Platform', 'DataWeave', 'API-led (Experience / Process / System)'] },
+      { categoria: 'Integration', items: ['MuleSoft (Mule 4)', 'Anypoint Platform', 'CloudHub 2.0', 'API Manager', 'Runtime Manager', 'Exchange', 'Design Center', 'DataWeave', 'APIkit', 'RAML', 'OpenAPI', 'MUnit', 'API-led (Experience / Process / System)', 'OAuth 2.0 / API Keys', 'Amazon SQS'] },
       { categoria: 'Frontend & Mobile', items: ['React', 'Vue', 'React Native', 'Expo', 'TypeScript', 'HTML / CSS'] },
-      { categoria: 'Cloud & DevOps', items: ['Microsoft Azure', 'Azure DevOps', 'Azure APIM', 'Docker', 'Kubernetes', 'CI/CD'] },
-      { categoria: 'Databases', items: ['PostgreSQL', 'MySQL', 'Oracle / PL-SQL', 'SQLite'] },
-      { categoria: 'Practices', items: ['Code Review', 'Clean Code', 'SOLID', 'Technical Leadership'] },
-      { categoria: 'Tools', items: ['Git', 'GitHub', 'GitLab', 'Bitbucket', 'Jira', 'Atlassian', 'Postman', 'Draw.io'] },
+      { categoria: 'Cloud & DevOps', items: ['AWS', 'Amazon SQS', 'Microsoft Azure', 'Azure DevOps', 'Azure APIM', 'Bitbucket Pipelines', 'Maven', 'Docker', 'Kubernetes', 'CI/CD'] },
+      { categoria: 'Databases', items: ['PostgreSQL', 'MySQL', 'Oracle / PL-SQL', 'SQL Server', 'SQLite'] },
+      { categoria: 'Practices', items: ['Code Review', 'Clean Code', 'SOLID', 'Automated Testing', 'Error Handling (RFC 9457)', 'Traceable Logging', 'Technical Leadership'] },
+      { categoria: 'Tools', items: ['Git', 'GitHub', 'GitLab', 'Bitbucket', 'Jira', 'Confluence', 'Atlassian', 'Anypoint Code Builder', 'VS Code', 'Postman', 'Draw.io'] },
     ],
     experiencia: [
       {
@@ -267,9 +273,13 @@ export const content: Record<Lang, Content> = {
         empresa: 'Grupo Vierci',
         periodo: 'Sep 2026 — Present',
         detalles: [
-          'Part of the project to integrate all of the group’s systems, connecting the platforms of its different companies.',
-          'Develop and maintain APIs and integrations in MuleSoft (Anypoint Platform) following API-led architecture: Experience, Process and System layers.',
-          'Work with Bitbucket repositories and manage tasks in Jira, within the Atlassian ecosystem and agile methodologies.',
+          'Part of the project to integrate all of the group’s systems, connecting the platforms of its different companies: sales, e-invoicing, logistics, warehouses, returns, and product and price master data.',
+          'Design, build and maintain APIs in MuleSoft (Mule 4, Anypoint Platform) following API-led architecture across its three layers (Experience, Process and System), with RAML and OpenAPI contracts, APIkit and DataWeave transformations.',
+          'Connect systems such as Microsoft Dynamics 365, JD Edwards (Oracle), POS ECI, SIFEN e-invoicing, PlanetPress, WMS, TMS and SAP, using HTTP, Database and SFTP connectors.',
+          'Work with asynchronous messaging on AWS (Amazon SQS) for decoupled synchronization between systems.',
+          'Apply the team’s standards: OAuth 2.0 and API key security, RFC 9457 error handling, structured logging with traceability, idempotency and retries.',
+          'Write automated tests with MUnit and deploy to CloudHub 2.0 with Maven and Bitbucket Pipelines (CI/CD) across development, QA and production.',
+          'Support QA with Postman collections and cross-layer troubleshooting, document contracts in Confluence and organize work in Jira using agile methodologies.',
         ],
       },
       {
