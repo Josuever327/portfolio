@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type CSSProperties } from 'react'
 import './App.css'
 import { perfil, contacto, certificadosUrl, content, type Lang } from './data'
 
@@ -27,6 +27,11 @@ const SunIcon = () => (
   </svg>
 )
 
+// Retardo escalonado para animaciones (--d = índice)
+const d = (i: number) => ({ '--d': i }) as CSSProperties
+
+const SECTIONS = ['about', 'experience', 'projects', 'skills', 'certifications', 'contact']
+
 export default function App() {
   const [theme, setTheme] = useState<'dark' | 'light'>('light')
   const [lang, setLang] = useState<Lang>('es')
@@ -46,12 +51,57 @@ export default function App() {
     localStorage.setItem('lang', lang)
   }, [lang])
 
+  // Aparición al hacer scroll: .reveal -> .in
+  useEffect(() => {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target) }
+      })
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' })
+    document.querySelectorAll('.reveal:not(.in)').forEach((el) => io.observe(el))
+    return () => io.disconnect()
+  }, [lang])
+
+  // Barra de progreso, botón "volver arriba" y sección activa del menú
+  const [progress, setProgress] = useState(0)
+  const [active, setActive] = useState('')
+  useEffect(() => {
+    const onScroll = () => {
+      const h = document.documentElement
+      const max = h.scrollHeight - h.clientHeight
+      setProgress(max > 0 ? h.scrollTop / max : 0)
+      let current = ''
+      for (const id of SECTIONS) {
+        const el = document.getElementById(id)
+        if (el && el.getBoundingClientRect().top <= 120) current = id
+      }
+      setActive(current)
+    }
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  // Luz que sigue al cursor en las tarjetas
+  useEffect(() => {
+    const onMove = (e: PointerEvent) => {
+      const card = (e.target as HTMLElement).closest?.('.card') as HTMLElement | null
+      if (!card) return
+      const r = card.getBoundingClientRect()
+      card.style.setProperty('--mx', `${e.clientX - r.left}px`)
+      card.style.setProperty('--my', `${e.clientY - r.top}px`)
+    }
+    document.addEventListener('pointermove', onMove)
+    return () => document.removeEventListener('pointermove', onMove)
+  }, [])
+
   const t = content[lang]
 
   return (
     <>
+      <div className="scroll-progress" style={{ transform: `scaleX(${progress})` }} aria-hidden="true" />
       <Nav
-        t={t} theme={theme} lang={lang}
+        t={t} theme={theme} lang={lang} active={active}
         onToggleTheme={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
         onToggleLang={() => setLang(lang === 'es' ? 'en' : 'es')}
       />
@@ -66,6 +116,7 @@ export default function App() {
         <Contact t={t} />
       </main>
       <Footer t={t} />
+      <a href="#top" className={`to-top ${progress > 0.15 ? 'show' : ''}`} aria-label="Volver arriba">↑</a>
     </>
   )
 }
@@ -74,7 +125,7 @@ type T = (typeof content)['es']
 
 function SectionHead({ k, title, action }: { k: string; title: string; action?: React.ReactNode }) {
   return (
-    <div className="section-head">
+    <div className="section-head reveal">
       <div className="section-kicker">{k}</div>
       <div className="section-title-row">
         <h2 className="section-title">{title}</h2>
@@ -84,8 +135,8 @@ function SectionHead({ k, title, action }: { k: string; title: string; action?: 
   )
 }
 
-function Nav({ t, theme, lang, onToggleTheme, onToggleLang }: {
-  t: T; theme: string; lang: Lang; onToggleTheme: () => void; onToggleLang: () => void
+function Nav({ t, theme, lang, active, onToggleTheme, onToggleLang }: {
+  t: T; theme: string; lang: Lang; active: string; onToggleTheme: () => void; onToggleLang: () => void
 }) {
   const [open, setOpen] = useState(false)
   const close = () => setOpen(false)
@@ -104,7 +155,7 @@ function Nav({ t, theme, lang, onToggleTheme, onToggleLang }: {
         <div className="nav-right">
           <div className={`nav-links ${open ? 'open' : ''}`}>
             {links.map(([href, label]) => (
-              <a key={href} href={href} onClick={close}>{label}</a>
+              <a key={href} href={href} onClick={close} className={active === href.slice(1) ? 'active' : ''}>{label}</a>
             ))}
           </div>
           <button className="lang-toggle" onClick={onToggleLang} aria-label="Change language">
@@ -127,23 +178,24 @@ function Hero({ t }: { t: T }) {
   const cvSrc = t.cvUrl ? withBase(t.cvUrl) : ''
   return (
     <header id="top" className="hero">
+      <div className="hero-bg" aria-hidden="true"><span /><span /><span /></div>
       <div className="container">
-        <div className={`hero-monogram ${fotoSrc ? 'has-photo' : ''}`}>
+        <div className={`hero-monogram enter ${fotoSrc ? 'has-photo' : ''}`} style={d(0)}>
           {fotoSrc ? <img src={fotoSrc} alt={perfil.nombre} /> : perfil.iniciales}
         </div>
-        <div className="hero-badge"><span className="dot" />{t.disponibilidad}</div>
-        <h1 className="hero-name">{perfil.nombre}</h1>
-        <p className="hero-role">{t.rol}</p>
-        <p className="hero-summary">{t.resumen}</p>
-        <div className="hero-meta">
+        <div className="hero-badge enter" style={d(1)}><span className="dot" />{t.disponibilidad}</div>
+        <h1 className="hero-name enter" style={d(2)}>{perfil.nombre}</h1>
+        <p className="hero-role enter" style={d(3)}>{t.rol}</p>
+        <p className="hero-summary enter" style={d(4)}>{t.resumen}</p>
+        <div className="hero-meta enter" style={d(5)}>
           <span>{t.ubicacion}</span>
           <a href={gmailUrl} target="_blank" rel="noreferrer">{contacto.email}</a>
           {linkedin && <a href={linkedin} target="_blank" rel="noreferrer">LinkedIn</a>}
           <a href={waUrl} target="_blank" rel="noreferrer">WhatsApp</a>
           {github && <a href={github} target="_blank" rel="noreferrer">GitHub</a>}
         </div>
-        <div className="hero-actions">
-          <a className="btn btn-primary" href={gmailUrl} target="_blank" rel="noreferrer">{t.ui.actions.contact}</a>
+        <div className="hero-actions enter" style={d(6)}>
+          <a className="btn btn-primary" href={gmailUrl} target="_blank" rel="noreferrer">{t.ui.actions.contact}<span className="btn-arrow">→</span></a>
           <a className="btn" href="#projects">{t.ui.actions.projects}</a>
           {cvSrc && <a className="btn" href={cvSrc} target="_blank" rel="noreferrer" download>{t.ui.actions.downloadCv}</a>}
         </div>
@@ -157,10 +209,10 @@ function About({ t }: { t: T }) {
     <section id="about" className="section">
       <div className="container">
         <SectionHead k={t.ui.sections.about.k} title={t.ui.sections.about.t} />
-        <div className="about-text">
+        <div className="about-text reveal">
           {t.sobreMi.map((p, i) => <p key={i}>{p}</p>)}
         </div>
-        <div className="two-col" style={{ marginTop: 36 }}>
+        <div className="two-col reveal" style={{ marginTop: 36 }}>
           <div>
             <div className="mini-title">{t.ui.labels.idiomas}</div>
             {t.idiomas.map((i) => (
@@ -188,13 +240,13 @@ function Experience({ t }: { t: T }) {
       <div className="container">
         <SectionHead k={t.ui.sections.experience.k} title={t.ui.sections.experience.t} />
         {t.experiencia.map((e, i) => (
-          <div className="exp-item" key={i}>
+          <div className={`exp-item reveal ${i === 0 ? 'current' : ''}`} key={i} style={d(i)}>
             <div className="exp-periodo">{e.periodo}</div>
             <div>
               <div className="exp-puesto">{e.puesto}</div>
               <div className="exp-empresa">{e.empresa}</div>
               <ul className="exp-detalles">
-                {e.detalles.map((d, j) => <li key={j}>{d}</li>)}
+                {e.detalles.map((x, j) => <li key={j}>{x}</li>)}
               </ul>
             </div>
           </div>
@@ -211,7 +263,7 @@ function Projects({ t }: { t: T }) {
         <SectionHead k={t.ui.sections.projects.k} title={t.ui.sections.projects.t} />
         <div className="grid grid-2">
           {t.proyectos.map((p, i) => (
-            <div className="card" key={i}>
+            <div className="card reveal" key={i} style={d(i)}>
               <div className="proj-title">
                 {p.nombre}
                 <span className="proj-links">
@@ -237,8 +289,8 @@ function Skills({ t }: { t: T }) {
       <div className="container">
         <SectionHead k={t.ui.sections.skills.k} title={t.ui.sections.skills.t} />
         <div className="grid grid-2">
-          {t.skills.map((g) => (
-            <div className="card" key={g.categoria}>
+          {t.skills.map((g, i) => (
+            <div className="card reveal" key={g.categoria} style={d(i)}>
               <div className="skill-cat">{g.categoria}</div>
               <div className="skill-list">
                 {g.items.map((s) => <span className="chip" key={s}>{s}</span>)}
@@ -260,7 +312,7 @@ function Certifications({ t }: { t: T }) {
           action={<a className="head-link" href={certificadosUrl} target="_blank" rel="noreferrer">{t.ui.labels.verCerts}</a>}
         />
         {t.certificaciones.map((c, i) => (
-          <div className="list-row" key={i}>
+          <div className="list-row reveal" key={i} style={d(i)}>
             <div>
               <div className="list-main">{c.titulo}</div>
               <div className="list-sub">{c.emisor}</div>
@@ -282,7 +334,7 @@ function Education({ t }: { t: T }) {
       <div className="container">
         <SectionHead k={t.ui.sections.education.k} title={t.ui.sections.education.t} />
         {t.educacion.map((ed, i) => (
-          <div className="list-row" key={i}>
+          <div className="list-row reveal" key={i} style={d(i)}>
             <div>
               <div className="list-main">{ed.titulo}</div>
               <div className="list-sub">{ed.institucion}</div>
@@ -302,10 +354,10 @@ function Contact({ t }: { t: T }) {
     <section id="contact" className="section">
       <div className="container">
         <SectionHead k={t.ui.sections.contact.k} title={t.ui.sections.contact.t} />
-        <p style={{ color: 'var(--text-soft)', maxWidth: 560, marginBottom: 24 }}>
+        <p className="reveal" style={{ color: 'var(--text-soft)', maxWidth: 560, marginBottom: 24 }}>
           {t.ui.labels.contactText}
         </p>
-        <div className="contact-links">
+        <div className="contact-links reveal">
           <a className="btn btn-primary" href={gmailUrl} target="_blank" rel="noreferrer">{t.ui.labels.sendEmail}</a>
           <a className="btn" href={waUrl} target="_blank" rel="noreferrer">WhatsApp</a>
           {linkedin && <a className="btn" href={linkedin} target="_blank" rel="noreferrer">LinkedIn</a>}

@@ -127,3 +127,144 @@
 .contact-links { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 4px; }
 .footer { border-top: 1px solid var(--border); padding: 28px 0; color: var(--text-dim); font-size: 0.85rem; }
 .footer-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+
+/* ===================== COLOR Y MOVIMIENTO ===================== */
+/* Segundo acento (verde azulado) en degradé con el azul; animaciones sobrias. */
+.section-kicker {
+  background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent;
+  display: block; width: fit-content;
+}
+.section-title { position: relative; display: inline-block; }
+.section-title::after {
+  content: ''; position: absolute; left: 0; bottom: -6px; height: 2px; width: 100%;
+  background: var(--grad); border-radius: 2px;
+  transform: scaleX(0); transform-origin: left; transition: transform 0.8s cubic-bezier(.2,.7,.2,1) 0.2s;
+}
+.section-head.in .section-title::after { transform: scaleX(0.35); }
+
+/* Barra de progreso de lectura */
+.scroll-progress {
+  position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 60;
+  background: var(--grad); transform-origin: left; transform: scaleX(0);
+}
+
+/* Menú: subrayado animado y sección activa */
+.nav-links a { position: relative; }
+@media (min-width: 761px) {
+  .nav-links a::after {
+    content: ''; position: absolute; left: 0; right: 0; bottom: -5px; height: 2px;
+    background: var(--grad); border-radius: 2px;
+    transform: scaleX(0); transition: transform 0.25s ease;
+  }
+  .nav-links a:hover::after, .nav-links a.active::after { transform: scaleX(1); }
+}
+.nav-links a.active { color: var(--text); }
+
+/* Hero: fondo vivo con manchas de color difusas */
+.hero { position: relative; overflow: hidden; }
+.hero .container { position: relative; z-index: 1; }
+.hero-bg { position: absolute; inset: 0; pointer-events: none; -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent); mask-image: linear-gradient(to bottom, #000 55%, transparent); }
+.hero-bg span {
+  position: absolute; border-radius: 50%; filter: blur(70px); opacity: 0.30;
+  animation: drift 18s ease-in-out infinite alternate;
+}
+.hero-bg span:nth-child(1) { width: 380px; height: 380px; background: var(--accent); top: -140px; right: -60px; }
+.hero-bg span:nth-child(2) { width: 300px; height: 300px; background: var(--accent-2); top: 140px; right: 200px; animation-duration: 22s; animation-delay: -6s; opacity: 0.22; }
+.hero-bg span:nth-child(3) { width: 240px; height: 240px; background: var(--accent); bottom: -120px; left: -80px; animation-duration: 26s; opacity: 0.14; }
+:root[data-theme='dark'] .hero-bg span { opacity: 0.2; }
+@keyframes drift {
+  0%   { transform: translate(0, 0) scale(1); }
+  50%  { transform: translate(-40px, 30px) scale(1.08); }
+  100% { transform: translate(30px, -20px) scale(0.95); }
+}
+.hero-name {
+  display: block; width: fit-content;
+  background: linear-gradient(100deg, var(--text) 35%, var(--accent) 75%, var(--accent-2));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.hero-monogram.has-photo { border: none; padding: 3px; background: var(--grad); }
+.hero-monogram.has-photo img { border-radius: 50%; border: 3px solid var(--bg); }
+.hero-monogram:not(.has-photo) { background: linear-gradient(var(--bg), var(--bg)) padding-box, var(--grad) border-box; border: 1px solid transparent; }
+.hero-badge .dot { animation: pulse 2.2s ease-out infinite; }
+@keyframes pulse {
+  0%   { box-shadow: 0 0 0 0 color-mix(in srgb, #22c55e 45%, transparent); }
+  100% { box-shadow: 0 0 0 9px transparent; }
+}
+
+/* Entrada escalonada del hero */
+.enter { opacity: 0; transform: translateY(14px); animation: enter 0.7s cubic-bezier(.2,.7,.2,1) forwards; animation-delay: calc(var(--d, 0) * 90ms + 80ms); }
+@keyframes enter { to { opacity: 1; transform: none; } }
+
+/* Aparición al hacer scroll */
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.7s ease, transform 0.7s cubic-bezier(.2,.7,.2,1); transition-delay: calc(var(--d, 0) * 70ms); }
+.reveal.in { opacity: 1; transform: none; }
+
+/* Botones */
+.btn { transition: border-color 0.18s ease, background 0.18s ease, color 0.18s ease, transform 0.18s ease, box-shadow 0.25s ease; }
+.btn:hover { transform: translateY(-2px); }
+.btn:active { transform: translateY(0); }
+.btn-primary:hover { background: var(--grad); border-color: transparent; box-shadow: 0 8px 22px var(--glow); }
+.btn-arrow { display: inline-block; transition: transform 0.2s ease; }
+.btn:hover .btn-arrow { transform: translateX(4px); }
+
+/* Tarjetas: elevación + luz que sigue al cursor + borde en degradé */
+.card { position: relative; overflow: hidden; transition: border-color 0.2s ease, transform 0.25s ease, box-shadow 0.25s ease; }
+.card::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.3s ease;
+  background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), var(--glow), transparent 65%);
+}
+.card::after {
+  content: ''; position: absolute; left: 0; top: 0; height: 2px; width: 100%;
+  background: var(--grad); transform: scaleX(0); transform-origin: left; transition: transform 0.35s ease;
+}
+.card:hover { border-color: color-mix(in srgb, var(--accent) 35%, var(--border)); box-shadow: 0 12px 28px rgba(15, 23, 42, 0.07); }
+.card:hover::before { opacity: 1; }
+.card:hover::after { transform: scaleX(1); }
+.card > * { position: relative; }
+.card.reveal { transition: opacity 0.7s ease, transform 0.7s cubic-bezier(.2,.7,.2,1), border-color 0.2s ease, box-shadow 0.25s ease; }
+.card.reveal.in:hover { transform: translateY(-3px); transition-delay: 0s; }
+
+/* Chips */
+.chip { transition: color 0.18s ease, border-color 0.18s ease, background 0.18s ease, transform 0.18s ease; }
+.chip:hover { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 40%, var(--border)); background: var(--accent-soft); transform: translateY(-1px); }
+
+/* Experiencia como línea de tiempo */
+.exp-item { position: relative; }
+.exp-item > div:last-child { position: relative; padding-left: 22px; border-left: 1px solid var(--border); }
+.exp-item > div:last-child::before {
+  content: ''; position: absolute; left: -6px; top: 7px; width: 11px; height: 11px; border-radius: 50%;
+  background: var(--bg); border: 2px solid var(--text-dim); transition: border-color 0.2s, transform 0.2s;
+}
+.exp-item.current > div:last-child::before { border-color: var(--accent); background: var(--accent); animation: pulse-accent 2.4s ease-out infinite; }
+.exp-item:hover > div:last-child::before { border-color: var(--accent-2); transform: scale(1.2); }
+@keyframes pulse-accent {
+  0%   { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 45%, transparent); }
+  100% { box-shadow: 0 0 0 8px transparent; }
+}
+.exp-detalles li::before { color: var(--accent-2); }
+@media (max-width: 640px) { .exp-item > div:last-child { padding-left: 16px; } }
+
+/* Filas de listas */
+.list-row { transition: opacity 0.7s ease, transform 0.7s cubic-bezier(.2,.7,.2,1), background 0.2s ease, padding 0.2s ease; border-radius: 6px; }
+.list-row:hover { background: var(--bg-soft); padding-left: 10px; padding-right: 10px; }
+.list-link:hover { color: var(--accent-2); }
+
+/* Volver arriba */
+.to-top {
+  position: fixed; right: 22px; bottom: 22px; z-index: 40;
+  width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--card); border: 1px solid var(--border); color: var(--text-soft);
+  opacity: 0; transform: translateY(10px); pointer-events: none;
+  transition: opacity 0.25s, transform 0.25s, color 0.18s, border-color 0.18s;
+}
+.to-top.show { opacity: 1; transform: none; pointer-events: auto; }
+.to-top:hover { color: var(--accent); border-color: var(--accent); }
+
+::selection { background: color-mix(in srgb, var(--accent-2) 25%, transparent); }
+
+/* Respeta a quien prefiere menos movimiento */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .reveal, .enter { opacity: 1; transform: none; }
+  html { scroll-behavior: auto; }
+}
