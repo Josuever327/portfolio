@@ -21,3 +21,4 @@ li { margin-bottom: 1.5px; }
 .cols { display: flex; gap: 24px; }
 .cols > div { flex: 1; }
 .label { font-weight: bold; color: #12355b; }
+a { color: inherit; text-decoration: none; }
