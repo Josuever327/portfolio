@@ -19,6 +19,7 @@ export const contacto = {
   linkedin: 'https://www.linkedin.com/in/josué-vera',
   github: 'https://github.com/Josuever327',
   whatsapp: '595986284783',
+  telefono: '+595991523642',
 }
 
 export const certificadosUrl =

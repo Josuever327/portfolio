@@ -5,6 +5,8 @@ import { perfil, contacto, certificadosUrl, content, type Lang } from './data'
 // Enlaces que funcionan sin cliente de correo instalado:
 const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${contacto.email}` +
   `&su=${encodeURIComponent('Contacto desde tu portfolio')}`
+const telUrl = `tel:${contacto.telefono}`
+const telTexto = '+595 991 523 642'
 const waUrl = `https://wa.me/${contacto.whatsapp}` +
   `?text=${encodeURIComponent('Hola Josué, vi tu portfolio y me gustaría contactarte.')}`
 
@@ -191,6 +193,7 @@ function Hero({ t }: { t: T }) {
           <span>{t.ubicacion}</span>
           <a href={gmailUrl} target="_blank" rel="noreferrer">{contacto.email}</a>
           {linkedin && <a href={linkedin} target="_blank" rel="noreferrer">LinkedIn</a>}
+          <a href={telUrl}>{telTexto}</a>
           <a href={waUrl} target="_blank" rel="noreferrer">WhatsApp</a>
           {github && <a href={github} target="_blank" rel="noreferrer">GitHub</a>}
         </div>
@@ -359,6 +362,7 @@ function Contact({ t }: { t: T }) {
         </p>
         <div className="contact-links reveal">
           <a className="btn btn-primary" href={gmailUrl} target="_blank" rel="noreferrer">{t.ui.labels.sendEmail}</a>
+          <a className="btn" href={telUrl}>{telTexto}</a>
           <a className="btn" href={waUrl} target="_blank" rel="noreferrer">WhatsApp</a>
           {linkedin && <a className="btn" href={linkedin} target="_blank" rel="noreferrer">LinkedIn</a>}
           {github && <a className="btn" href={github} target="_blank" rel="noreferrer">GitHub</a>}
